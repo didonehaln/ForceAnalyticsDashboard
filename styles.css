@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  background-color: #1e1e1e;
+  color: #cccccc;
+  font-family: monospace;
+}
+
+#container {
+  padding: 20px;
+}
+
+.url {
+  color: #aaaaaa;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+/* Tree container */
+.tree {
+  padding-left: 10px;
+}
+
+/* Each node wrapper */
+.node {
+  position: relative;
+  padding-left: 20px;
+  white-space: nowrap;
+}
+
+/* Node label (key name + arrow if expandable) */
+.node-label {
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Arrow only for expandable nodes */
+.node-label.expandable::before {
+  content: "▶";
+  color: #888;
+  display: inline-block;
+  width: 16px;
+  margin-right: 5px;
+  transition: transform 0.2s ease;
+}
+
+/* Rotate arrow when expanded */
+.expanded > .node-label.expandable::before {
+  transform: rotate(90deg);
+}
+
+/* Child container, hidden by default */
+.children {
+  display: none;
+  padding-left: 15px;
+  border-left: 1px solid #444;
+  margin-left: 4px;
+}
+
+/* Show children when parent node is expanded */
+.expanded > .children {
+  display: block;
+}
